@@ -1,0 +1,41 @@
+# Clean reference page.
+URL:     https://www.wikipedia.org/wiki/Phishing
+Verdict: CLEAN (score 0)
+Findings: none. No phishing indicators found.
+
+# Legitimate login page over HTTPS.
+URL:     https://github.com/login
+Verdict: CLEAN (score 0)
+Findings: none. No phishing indicators found.
+
+# HTTP login page: credentials would travel unencrypted.
+URL:     http://example-shop.com/account/login
+Verdict: SUSPICIOUS (score 25)
+Findings:
+  - [Missing HTTPS on a login/account-like path] (+25) Plain HTTP page with a 'login' path: /account/login
+      Login, account, and payment pages must use HTTPS. Over plain HTTP, credentials and session data can be read or changed in transit.
+
+# URL shortener hides where the link really goes.
+URL:     https://bit.ly/3xYzAb
+Verdict: SUSPICIOUS (score 20)
+Findings:
+  - [Known URL shortener] (+20) Host is a URL shortener: bit.ly
+      Shorteners hide the real destination, so you cannot tell where the link goes before clicking.
+
+# IP-literal host plus an HTTP login page.
+URL:     http://185.220.101.4/paypal/secure-login
+Verdict: MALICIOUS (score 65)
+Findings:
+  - [IP-literal hostname] (+40) Host is a raw IP address: 185.220.101.4
+      Legitimate sites use domain names. Phishing links often use a bare IP address so there is no domain reputation to check.
+  - [Missing HTTPS on a login/account-like path] (+25) Plain HTTP page with a 'login' path: /paypal/secure-login
+      Login, account, and payment pages must use HTTPS. Over plain HTTP, credentials and session data can be read or changed in transit.
+
+# Brand impersonation in a subdomain plus a suspicious TLD.
+URL:     https://paypal.verify-account.xyz/signin
+Verdict: MALICIOUS (score 50)
+Findings:
+  - [Brand-name impersonation] (+35) Brand 'paypal' appears in a subdomain of unrelated domain 'verify-account.xyz'
+      The brand name sits in a subdomain the brand does not own. The real site is the domain at the end of the address, not the brand.
+  - [Suspicious TLD] (+15) Domain ends with .xyz
+      This top-level domain is abused far more often than most for phishing and scam sites. On its own it proves nothing, but it adds to the score.
